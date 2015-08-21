@@ -1,3 +1,33 @@
+## Description
+
+
+My scripts run using a key file. This was a file format that Keith created that builds a table to translate the tax ids into a human readable format for taxonomic nodes. 
+
+Finally, we can join sample data together into a data matrix for a whole experiment. 
+
+All files have python docstrings that are printed with:
+
+python [ python script ] -h
+
+## making key files
+I have some scripts that can prepare the key file if one is not supplied... 
+I also have pre-compiled versions in the diretcory currently for the viral and human databases:
+
+    generate_key_file.py 
+    #Creates the taxid map and seq_id map to be used by taxonomer from sti / tri file.  
+
+    modify_key_file_names.py 
+    #script cleans up the taxonomer results for the server databases. translates 
+    #sti number into the actual taxonomic path. prints results to std out
+
+
+##pre-compiled key files:
+    gg_99_key-EDIT.txt #bacterial key
+    human_transcripts_key.txt #human transcript key
+    #currently I do not have files for the fungal (due to some issues with the database)
+    #and the viral sequences
+
+
 
 ## To run on a specific database:
 
