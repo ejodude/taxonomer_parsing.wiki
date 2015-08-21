@@ -28,26 +28,43 @@ I also have pre-compiled versions in the diretcory currently for the viral and h
     #and the viral sequences
 
 
+##generating summary data for a sample: 
 
-## To run on a specific database:
+### generating summary counts for a sample:
 
-### 	1). server output  
+    server_bin_and_class_summary.py
+    #This script will generate binner and classifier counts for default taxonomer
+    #databases. Makes a summary table for total number of reads binned and
+    #classified for normalization and data summarization.
+
+
+### generating tax ID counts for a sample:
+
+process_classifier_count.py #run taxonomy count parsing for a taxonomer output file. 
+
+process_classifier_count-TIES.py #run taxonomy count parsing for a tied taxonomer output file. 
+
+### To run on a specific database:
+
+#### 	server output  
 	This output has the binner db as line[0]
 	#need to include --server_out and --db [arg]
 	python process_classifier_count.py  gg_99_key-EDIT.txt 11168X10_S044-JA_150129_D00294_0156_AC6E82ANXX_7-pe_combo.std_classifier.txt 11168X10_S044-JA_150129_D00294_0156_AC6E82ANXX_7-pe_combo.std_classifier --server_out --db bacterial
 	python process_classifier_count.py  [key_file] [classifier_file] [output root path] --server_out --db [binner name ( bacterial, viral, human, fungal) ]
 
-
-###  	2) generic database of your creation
+## generating counts for a sample
+####  	generic database of your creation
  	Classified/ unclassified flag (C/U) is line[0]
 	python process_classifier_count.py  [key_file] [classifier_file] [output root path]
 
 
 
-## Output:
+### Output:
 	Scipts will create a two output files, with the output being [output root path] + _raw_cnts.txt and _full_cnts.txt 
 		*_raw_cnts.txt - raw count of the reads classified to particular taxonomic node
 		*_full_cnts.txt  - counts are perpetuated throughout the taxonomy until we hit the root. 
+
+
 
 ## Generating count matrices for a full experiment
 		
